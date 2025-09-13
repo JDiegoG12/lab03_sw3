@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Taller de Personas y Cuentas</title>
+    <link rel="stylesheet" href="CapaPresentacion/css/styles.css">
+</head>
+
+<body>
+    <h2>Registrar Empresa</h2>
+    <form id="formEmpresa">
+        <input type="text" id="nit" placeholder="NIT" required>
+        <input type="text" id="nombreEmpresa" placeholder="Nombre" required>
+        <input type="text" id="direccion" placeholder="Dirección" required>
+        <button type="submit">Agregar Empresa</button>
+    </form>
+
+    <h2>Registrar Persona</h2>
+    <form id="formPersona">
+        <input type="text" id="nombrePersona" placeholder="Nombre" required>
+        <input type="text" id="apellido" placeholder="Apellido" required>
+        <select id="empresaSelect">
+            <option value="">Seleccione Empresa</option>
+        </select>
+        <button type="submit">Agregar Persona</button>
+    </form>
+
+    <h2>Registrar Cuenta</h2>
+    <form id="formCuenta">
+        <input type="text" id="numeroCuenta" placeholder="Número de Cuenta" required>
+        <input type="text" id="saldo" placeholder="Saldo Inicial" required>
+        <select id="tipo" required>
+            <option value="">Seleccione Tipo de Cuenta</option>
+            <option value="Ahorros">Ahorros</option>
+            <option value="Corriente">Corriente</option>
+        </select>
+        <select id="personaSelect">
+            <option value="">Seleccione Persona</option>
+        </select>
+        <button type="submit">Agregar Cuenta</button>
+    </form>
+
+    <h2>Cuentas Registradas</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Número</th>
+                <th>Saldo</th>
+                <th>Tipo</th>
+                <th>Persona</th>
+                <th>Empresa</th>
+            </tr>
+        </thead>
+        <tbody id="tablaCuentas">
+        </tbody>
+    </table>
+
+    <h2>Estadísticas</h2>
+    <div id="estadisticas">
+        <p>Total de cuentas: <span id="totalCuentas">0</span></p>
+        <p>Total cuentas de ahorro: <span id="totalAhorro">0</span></p>
+        <p>Total cuentas corrientes: <span id="totalCorriente">0</span></p>
+        <p>Valor total: <span id="totalSaldo">0</span></p>
+        <p>Valor total ahorro: <span id="totalSaldoAhorro">0</span></p>
+        <p>Valor total corriente: <span id="totalSaldoCorriente">0</span></p>
+        <p>Promedio de saldo: <span id="promedioSaldo">0</span></p>
+    </div>
+
+
+    <!-- Archivo JavaScript -->
+    <!-- 1.Entidades -->
+    <script src=AccesoDatos/entities/Empresa.js></script>
+    <script src=AccesoDatos/entities/Persona.js></script>
+    <script src=AccesoDatos/entities/Cuenta.js></script>
+
+
+    <!-- 2. Repositorios -->
+    <script src=AccesoDatos/repositories/EmpresaRepository.js></script>
+    <script src=AccesoDatos/repositories/PersonaRepository.js></script>
+    <script src=AccesoDatos/repositories/CuentaRepository.js></script>
+
+
+
+    <!-- 3. Fachadas -->
+    <script src="fachadaService/gestionarEmpresasServices.js"></script>
+    <script src="fachadaService/gestionarPersonasServices.js"></script>
+    <script src="fachadaService/gestionarCuentasServices.js"></script>
+    <script src="fachadaService/gestionarEstadisticasServices.js"></script>
+
+
+    <!-- 4. Vistas -->
+    <script src="CapaPresentacion/logicaEstadisticas.js"></script>
+    <script src="CapaPresentacion/logicaEmpresa.js"></script>
+    <script src="CapaPresentacion/logicaPersona.js"></script>
+    <script src="CapaPresentacion/logicaCuenta.js"></script>
+
+</body>
+
+</html>

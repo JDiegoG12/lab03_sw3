@@ -1,0 +1,186 @@
+/* ==================================== */
+/* 1. Paleta de Colores (Azul Corporativo) */
+/* ==================================== */
+:root {
+    --color-primary: #003366;      /* Azul Marino Oscuro (Fondos de cabecera, botones principales) */
+    --color-accent: #0077B6;       /* Azul Royal Medio (Botones, bordes de enfoque) */
+    --color-light-accent: #66B3E3; /* Azul Claro (Hovers) */
+    --color-background: #F4F7F9;   /* Blanco Roto/Gris muy claro */
+    --color-text: #333333;         /* Gris Oscuro para texto */
+    --color-border: #E0E0E0;       /* Gris Suave para bordes */
+}
+
+/* ==================================== */
+/* 2. Reseteo Básico y Tipografía */
+/* ==================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Arial', 'Helvetica Neue', Helvetica, sans-serif;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    padding: 30px 20px;
+}
+
+/* Contenedor principal para centrar el contenido */
+body > *:not(script) {
+    max-width: 900px;
+    margin: 30px auto;
+    background-color: #FFFFFF;
+    padding: 25px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+}
+
+
+/* Asegura que los elementos grandes como la tabla sigan el patrón */
+body > table,
+body > #estadisticas {
+    max-width: 900px;
+    margin: 30px auto;
+    background-color: #FFFFFF;
+    padding: 25px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    width: 100%; /* Asegura que la tabla ocupe todo el ancho del contenedor */
+}
+
+
+/* ==================================== */
+/* 3. Estilos de Encabezados (H2) */
+/* ==================================== */
+h2 {
+    color: var(--color-primary);
+    border-bottom: 3px solid var(--color-accent);
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-weight: 600;
+    font-size: 1.8em;
+}
+
+/* ==================================== */
+/* 4. Estilos de Formularios e Inputs */
+/* ==================================== */
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: flex-end;
+}
+
+input[type="text"],
+select {
+    flex-grow: 1; /* Permite que los inputs se expandan */
+    padding: 12px 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font-size: 1em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    min-width: 200px; /* Asegura que no se hagan demasiado pequeños */
+}
+
+input[type="text"]:focus,
+select:focus {
+    border-color: var(--color-accent);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.2); /* Sombra de enfoque sutil */
+}
+
+/* ==================================== */
+/* 5. Estilos de Botones */
+/* ==================================== */
+button[type="submit"] {
+    background-color: var(--color-accent);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.1s;
+    white-space: nowrap; /* Evita que el texto del botón se rompa */
+}
+
+button[type="submit"]:hover {
+    background-color: var(--color-primary); /* Se oscurece al pasar el ratón */
+}
+
+button[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+/* ==================================== */
+/* 6. Estilos de la Tabla (Datos) */
+/* ==================================== */
+table {
+    width: 100%;
+    border-collapse: collapse; /* Elimina los bordes dobles */
+    margin-top: 20px;
+    font-size: 0.95em;
+    border: 1px solid var(--color-border);
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Encabezado de la tabla */
+thead {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+th {
+    font-weight: 600;
+}
+
+/* Rayado de cebra para mejorar la legibilidad */
+tbody tr:nth-child(even) {
+    background-color: var(--color-background); /* Gris muy claro */
+}
+
+/* Resaltar fila al pasar el ratón */
+tbody tr:hover {
+    background-color: #E6F3FF; /* Azul muy pálido */
+}
+
+/* ==================================== */
+/* 7. Estilos de Estadísticas */
+/* ==================================== */
+#estadisticas p {
+    padding: 8px 0;
+    margin: 0;
+    border-bottom: 1px dashed var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.05em;
+}
+
+#estadisticas p:last-child {
+    border-bottom: none;
+    font-weight: bold; /* Resaltar la última línea (Valor total) */
+    color: var(--color-primary);
+}
+
+/* Resaltar los números (span) con el color de acento */
+#estadisticas span {
+    font-weight: bold;
+    color: var(--color-accent);
+    min-width: 100px;
+    text-align: right;
+}
+
+/* Estilos para el pie de página (scripts, aunque no visible, asegura buen espaciado) */
+body > script {
+    display: block;
+    margin-bottom: 20px;
+}
